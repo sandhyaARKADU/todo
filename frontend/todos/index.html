@@ -1,0 +1,89 @@
+<!-- Tell the browser to use modern HTML5 rules for this document. -->
+<!doctype html>
+<!-- Start the page and identify English as its language for browsers and assistive technology. -->
+<html lang="en">
+<!-- Begin page metadata that is not displayed as the main page content. -->
+<head>
+    <!-- Use UTF-8 so common letters and symbols display correctly. -->
+    <meta charset="UTF-8">
+    <!-- Make the page fit the screen width on phones and other small devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Set the text shown in the browser tab. -->
+    <title>To-Do Application</title>
+    <!-- Load the stylesheet from the css folder beside this HTML file. -->
+    <link rel="stylesheet" href="css/todo.css">
+</head>
+<!-- Begin the visible content of the page. -->
+<body>
+    <!-- Use main to identify the primary content of this page. -->
+    <main class="page">
+        <!-- Provide registration and login controls before showing private tasks. -->
+        <section id="authPanel" class="auth-panel" aria-labelledby="authTitle">
+            <!-- Identify the account form for screen readers. -->
+            <h1 id="authTitle">Welcome to To-Do</h1>
+            <!-- Explain that an account is needed to view personal tasks. -->
+            <p id="authDescription" class="description">Log in to manage your tasks, or create an account.</p>
+            <!-- Submit credentials to the selected registration or login endpoint. -->
+            <form id="authForm" class="auth-form" method="post" onsubmit="return false">
+                <!-- Associate the username label with its input. -->
+                <label for="authUsername">Username or email</label>
+                <!-- Accept the account username. -->
+                <input id="authUsername" name="username" type="text" minlength="3" maxlength="50" autocomplete="username" required>
+                <!-- Associate the password label with its input. -->
+                <label for="authPassword">Password</label>
+                <!-- Accept a password without displaying its characters. -->
+                <input id="authPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+                <!-- Submit the form using the current account mode. -->
+                <button id="authSubmitButton" class="button button--primary" type="submit">Log in</button>
+            </form>
+            <!-- Show login or registration errors accessibly. -->
+            <p id="authMessage" class="message" aria-live="polite"></p>
+            <!-- Switch between login and registration forms. -->
+            <button id="authModeButton" class="button button--secondary" type="button">Create an account</button>
+        </section>
+        <!-- Group the To-Do interface and give its heading an accessible label. -->
+        <section id="todoApp" class="todo-app" aria-labelledby="pageTitle" hidden>
+            <!-- Show the signed-in account and provide logout. -->
+            <div class="account-bar">
+                <!-- JavaScript fills this with the current username. -->
+                <span id="signedInAs"></span>
+                <!-- Revoke the current login session. -->
+                <button id="logoutButton" class="button button--secondary" type="button">Log out</button>
+            </div>
+            <!-- Display the main application heading and provide its pageTitle id. -->
+            <h1 id="pageTitle">To-Do Application</h1>
+            <!-- Briefly explain the page's purpose to the user. -->
+            <p class="description">Add a task, then edit or delete it whenever you need.</p>
+
+            <!-- Group the task input and action buttons into one form. -->
+            <form id="todoForm" class="todo-form">
+                <!-- Group the task label and input so they can be styled together. -->
+                <div class="input-group">
+                    <!-- Connect this label to the input whose id is todoInput. -->
+                    <label for="todoInput">Task</label>
+                    <!-- Accept a required task title and describe it for assistive technology. -->
+                    <input id="todoInput" name="title" type="text" maxlength="255" placeholder="Enter a task" autocomplete="off" required aria-describedby="messageArea">
+                </div>
+                <!-- Group the form buttons and allow CSS to lay them out together. -->
+                <div class="form-actions">
+                    <!-- Submit the form to add a task when JavaScript handles the submit event. -->
+                    <button id="addButton" class="button button--primary" type="submit">Add To-Do</button>
+                    <!-- Provide the update action that JavaScript shows while editing a task. -->
+                    <button id="updateButton" class="button button--primary" type="button" hidden>Update To-Do</button>
+                    <!-- Provide the cancel action that JavaScript shows while editing a task. -->
+                    <button id="cancelEditButton" class="button button--secondary" type="button" hidden>Cancel Edit</button>
+                </div>
+            </form>
+
+            <!-- Reserve a live area for success and error messages from JavaScript. -->
+            <p id="messageArea" class="message" aria-live="polite"></p>
+            <!-- Label the list of tasks for people using assistive technology. -->
+            <h2 id="taskListHeading">Tasks</h2>
+            <!-- Let JavaScript add one list item and its edit/delete buttons per task. -->
+            <ul id="todoList" class="todo-list" aria-labelledby="taskListHeading"></ul>
+        </section>
+    </main>
+    <!-- Load the JavaScript file after HTML parsing so it can find the page elements. -->
+    <script src="js/todo.js?v=auth-2" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Run the FastAPI application and define its HTTP API.
+fastapi==0.165.0
+
+# Run the FastAPI application as a local web server.
+uvicorn==0.55.0
+
+# Map Python model classes to relational database tables.
+SQLAlchemy==2.1.9
+
+# Validate request and response data.
+pydantic==2.14.4
+
+# Connect SQLAlchemy to a MySQL database.
+PyMySQL==1.2.4
+
+# Load local environment variables from a .env file.
+python-dotenv==1.2.4

@@ -1,0 +1,350 @@
+/* Use border-box sizing so padding and borders stay inside declared widths. */
+* {
+    /* Include each element's padding and border in its width and height. */
+    box-sizing: border-box;
+}
+
+/* Style the full page background, text, and default font. */
+body {
+    /* Remove the browser's default outer spacing. */
+    margin: 0;
+    /* Use common system fonts that do not require an external download. */
+    font-family: Arial, Helvetica, sans-serif;
+    /* Set a light blue-gray background behind the application card. */
+    background-color: #f3f6fb;
+    /* Use dark gray text for readable contrast on light backgrounds. */
+    color: #202938;
+    /* Set comfortable spacing between lines of text. */
+    line-height: 1.5;
+}
+
+/* Center the application card and add space around it on the page. */
+.page {
+    /* Make the page at least as tall as the visible browser window. */
+    min-height: 100vh;
+    /* Use a simple flex layout to position the card horizontally. */
+    display: flex;
+    /* Center the card from left to right. */
+    justify-content: center;
+    /* Keep the card near the top while leaving room above it. */
+    align-items: flex-start;
+    /* Add space around the content, including on narrow screens. */
+    padding: 48px 16px;
+}
+
+/* Style the white panel that contains the To-Do application. */
+.todo-app {
+    /* Let the panel shrink to fit small screens. */
+    width: 100%;
+    /* Stop the panel from becoming too wide on large screens. */
+    max-width: 680px;
+    /* Add space between the panel edge and its contents. */
+    padding: 32px;
+    /* Give the panel a white surface against the page background. */
+    background-color: #ffffff;
+    /* Round the panel corners slightly. */
+    border-radius: 12px;
+    /* Add a subtle shadow to separate the panel from the background. */
+    box-shadow: 0 8px 24px rgba(24, 39, 75, 0.08);
+}
+
+/* Style the account panel used before a user signs in. */
+.auth-panel {
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(24, 39, 75, 0.08);
+}
+
+/* Stack account labels and inputs with consistent spacing. */
+.auth-form {
+    display: grid;
+    gap: 10px;
+}
+
+/* Separate the account action button from the password field. */
+.auth-form .button {
+    margin-top: 8px;
+}
+
+/* Place the signed-in username and logout control on opposite sides. */
+.account-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Keep browser hidden attributes effective for these page panels. */
+[hidden] {
+    display: none !important;
+}
+
+/* Style the main page heading. */
+h1 {
+    /* Remove extra space above the heading. */
+    margin-top: 0;
+    /* Keep a small gap after the heading. */
+    margin-bottom: 8px;
+    /* Use a clear heading size. */
+    font-size: 2rem;
+}
+
+/* Style the short explanation below the main heading. */
+.description {
+    /* Add space below the description before the form. */
+    margin-top: 0;
+    /* Add a larger gap after the description. */
+    margin-bottom: 24px;
+    /* Use a softer text color to distinguish helper text. */
+    color: #5e6b7e;
+}
+
+/* Place the input area and its buttons in a flexible row. */
+.todo-form {
+    /* Lay out the input and buttons side by side when space allows. */
+    display: flex;
+    /* Add space between the input and the action buttons. */
+    gap: 12px;
+    /* Align the bottoms of the input and buttons. */
+    align-items: flex-end;
+    /* Allow the controls to wrap onto another line when needed. */
+    flex-wrap: wrap;
+}
+
+/* Group the task label and its input. */
+.input-group {
+    /* Let the input group use remaining horizontal space. */
+    flex: 1;
+    /* Allow the group to shrink below its automatic content width. */
+    min-width: 0;
+}
+
+/* Display the task label above the input. */
+label {
+    /* Put the label on its own line. */
+    display: block;
+    /* Leave a small gap between the label and input. */
+    margin-bottom: 6px;
+    /* Make the label text slightly heavier than normal text. */
+    font-weight: 700;
+}
+
+/* Style the task title input field. */
+input {
+    /* Let the input fill its group. */
+    width: 100%;
+    /* Add room between the text and the input border. */
+    padding: 11px 12px;
+    /* Draw a light border around the input. */
+    border: 1px solid #cbd3df;
+    /* Round the input corners slightly. */
+    border-radius: 6px;
+    /* Use the same font as the rest of the page. */
+    font: inherit;
+}
+
+/* Show a visible focus outline when keyboard users reach inputs or buttons. */
+input:focus-visible,
+button:focus-visible {
+    /* Draw a blue outline around the focused control. */
+    outline: 3px solid #9bc2ff;
+    /* Leave a small gap between the control and its outline. */
+    outline-offset: 2px;
+}
+
+/* Keep the form action buttons together with a small gap. */
+.form-actions {
+    /* Lay out the action buttons in a row. */
+    display: flex;
+    /* Separate adjacent action buttons. */
+    gap: 8px;
+}
+
+/* Set shared spacing, shape, and pointer behavior for buttons. */
+.button {
+    /* Add comfortable space inside each button. */
+    padding: 11px 14px;
+    /* Remove the browser's default button border. */
+    border: 0;
+    /* Round the button corners. */
+    border-radius: 6px;
+    /* Use a hand cursor to show that the button can be clicked. */
+    cursor: pointer;
+    /* Match button text to the page font and make it easy to read. */
+    font: inherit;
+    /* Make button labels slightly bold. */
+    font-weight: 700;
+}
+
+/* Give primary actions a blue background and white text. */
+.button--primary {
+    /* Use blue to emphasize the main form action. */
+    background-color: #2563eb;
+    /* Use white text for contrast on the blue button. */
+    color: #ffffff;
+}
+
+/* Darken primary buttons while the pointer is over them. */
+.button--primary:hover {
+    /* Use a darker blue to show the hover state. */
+    background-color: #1d4ed8;
+}
+
+/* Give secondary actions a muted background and readable dark text. */
+.button--secondary {
+    /* Use a light gray-blue background for secondary actions. */
+    background-color: #e8edf5;
+    /* Use dark text against the light button background. */
+    color: #263448;
+}
+
+/* Darken the secondary button slightly while the pointer is over it. */
+.button--secondary:hover {
+    /* Use a darker light gray-blue for the hover state. */
+    background-color: #d8e0eb;
+}
+
+/* Give delete actions a red background and white text. */
+.button--danger {
+    /* Use red to make the delete action visually distinct. */
+    background-color: #dc2626;
+    /* Use white text for contrast on the red button. */
+    color: #ffffff;
+}
+
+/* Darken delete buttons while the pointer is over them. */
+.button--danger:hover {
+    /* Use a darker red for the hover state. */
+    background-color: #b91c1c;
+}
+
+/* Reserve space for feedback so messages appear near the form. */
+.message {
+    /* Keep the message area from collapsing when it is empty. */
+    min-height: 24px;
+    /* Add space above and below the feedback text. */
+    margin: 14px 0;
+}
+
+/* Color successful feedback green. */
+.message--success {
+    /* Use green text to indicate a completed action. */
+    color: #15803d;
+}
+
+/* Color error feedback red. */
+.message--error {
+    /* Use red text to draw attention to a problem. */
+    color: #b91c1c;
+}
+
+/* Style the heading above the task list. */
+h2 {
+    /* Add space above the task list heading. */
+    margin-top: 24px;
+    /* Add a small gap below the heading. */
+    margin-bottom: 12px;
+    /* Use a smaller size than the main heading. */
+    font-size: 1.25rem;
+}
+
+/* Remove default list spacing and stack task items with consistent gaps. */
+.todo-list {
+    /* Remove the browser's default list indentation. */
+    padding: 0;
+    /* Remove the browser's default list top and bottom margins. */
+    margin: 0;
+    /* Remove default bullet markers. */
+    list-style: none;
+    /* Stack task rows vertically. */
+    display: grid;
+    /* Add a small gap between task rows. */
+    gap: 10px;
+}
+
+/* Style each task row that JavaScript adds to the list. */
+.todo-item {
+    /* Place task text and its action buttons on one row. */
+    display: flex;
+    /* Push the task text and buttons to opposite sides. */
+    justify-content: space-between;
+    /* Align text and buttons along their vertical centers. */
+    align-items: center;
+    /* Leave room between task text and action buttons. */
+    gap: 12px;
+    /* Add space inside the task row. */
+    padding: 12px;
+    /* Draw a light border around the task row. */
+    border: 1px solid #dbe2ec;
+    /* Round the task row corners slightly. */
+    border-radius: 8px;
+}
+
+/* Allow long task titles to wrap instead of overflowing the row. */
+.todo-title {
+    /* Break long text when it would otherwise overflow its space. */
+    overflow-wrap: anywhere;
+}
+
+/* Group each task's edit and delete buttons. */
+.todo-actions {
+    /* Place the task buttons in a row. */
+    display: flex;
+    /* Add a small gap between task buttons. */
+    gap: 8px;
+    /* Keep the buttons from shrinking too small. */
+    flex-shrink: 0;
+}
+
+/* Adjust spacing and task rows for narrow screens. */
+@media (max-width: 520px) {
+    /* Reduce the outer page spacing on narrow screens. */
+    .page {
+        /* Use less space around the application card. */
+        padding: 24px 12px;
+    }
+
+    /* Reduce the card padding so its content fits a phone screen. */
+    .todo-app {
+        /* Keep enough inner spacing without using too much screen width. */
+        padding: 24px 18px;
+    }
+
+    /* Stack the input and form buttons vertically on narrow screens. */
+    .todo-form {
+        /* Place form controls one below another. */
+        flex-direction: column;
+        /* Stretch form controls across the available width. */
+        align-items: stretch;
+    }
+
+    /* Let form action buttons use the full available row. */
+    .form-actions {
+        /* Use all available width for the button group. */
+        width: 100%;
+    }
+
+    /* Let each form button share the available width equally. */
+    .form-actions .button {
+        /* Give each form button an equal share of the row. */
+        flex: 1;
+    }
+
+    /* Stack each task title above its action buttons on narrow screens. */
+    .todo-item {
+        /* Arrange task content vertically. */
+        flex-direction: column;
+        /* Align the task text and actions to the row's left edge. */
+        align-items: stretch;
+    }
+
+    /* Align task action buttons to the right on narrow screens. */
+    .todo-actions {
+        /* Keep the action buttons at the right edge of the task row. */
+        justify-content: flex-end;
+    }
+}

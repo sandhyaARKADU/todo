@@ -1,0 +1,8 @@
+# Keep local database credentials out of version control.
+.env
+# Keep the local Python virtual environment out of version control.
+.venv/
+# Ignore Python bytecode cache directories.
+__pycache__/
+# Ignore compiled Python bytecode files.
+*.py[cod]
